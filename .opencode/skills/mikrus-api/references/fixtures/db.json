@@ -1,0 +1,1 @@
+﻿{"mysql":"Server: mysql.mikr.us\nlogin: srv1\nHaslo: REDACTED\nBaza: db_srv1","psql":"Server: psql01.mikr.us\nlogin: srv1\nHaslo: REDACTED\nBaza: db_srv1","mongo":"Baza zalozona\nLogin: srv1\nBaza: db_srv1\nHaslo: REDACTED\nHost: mongodb.mikr.dev\nPort: 27017\n"}

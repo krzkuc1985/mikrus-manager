@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Teksty aplikacji — domyślnie POLSKI. Angielska wersja: values-en/strings.xml.
+  Konwencja nazw: <ekran>_<element>, np. nav_servers, servers_add.
+-->
+<resources>
+    <string name="app_name">MIKR.US Manager</string>
+    <string name="widget_description">Monitor serwerów mikr.us — RAM, dysk i obciążenie</string>
+
+    <!-- Nawigacja / menu -->
+    <string name="nav_servers">Serwery</string>
+    <string name="nav_recycling">Recykling</string>
+    <string name="screen_dashboard">Dashboard</string>
+    <string name="nav_settings">Ustawienia</string>
+    <string name="nav_disclaimer_title">Aplikacja nieoficjalna</string>
+    <string name="nav_disclaimer_prefix">niepowiązana z </string>
+
+    <!-- Wspólne -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Anuluj</string>
+    <string name="common_delete">Usuń</string>
+    <string name="common_hide">Ukryj</string>
+    <string name="common_close">Zamknij</string>
+    <string name="common_back">‹ Wstecz</string>
+    <string name="common_refresh">Odśwież</string>
+    <string name="common_how_to_use">Jak korzystać</string>
+
+    <!-- Podpowiedzi gestów -->
+    <string name="gesture_tap">Dotknij</string>
+    <string name="gesture_drag">Przytrzymaj i przeciągnij</string>
+    <string name="gesture_swipe_left">Przesuń w lewo</string>
+    <string name="gesture_reorder">zmień kolejność</string>
+    <string name="gesture_open_dashboard">otwórz dashboard</string>
+    <string name="gesture_delete_server">usuń serwer</string>
+    <string name="gesture_hide_section">ukryj sekcję</string>
+    <string name="gesture_section_actions">szczegóły / akcje sekcji</string>
+    <string name="gesture_mock_subtitle">RAM · Dysk</string>
+    <string name="gesture_mock_server">server_id</string>
+    <string name="gesture_hidden_sections_footer">Ukryte sekcje przywrócisz na dole ekranu („UKRYTE SEKCJE”).</string>
+
+    <!-- Ekran: lista serwerów -->
+    <string name="servers_referral_title">Wspierasz tę aplikację</string>
+    <plurals name="servers_count">
+        <item quantity="one">%1$d serwer</item>
+        <item quantity="few">%1$d serwery</item>
+        <item quantity="many">%1$d serwerów</item>
+        <item quantity="other">%1$d serwera</item>
+    </plurals>
+    <string name="servers_referral_body">Kup VPS z linku polecającego — zyskujemy oboje: Ty dostajesz +1 miesiąc abonamentu do serwera, a ja wsparcie na rozwój aplikacji. Cena się nie zmienia.</string>
+    <string name="servers_referral_button">Kup z linku polecającego</string>
+    <string name="servers_empty">Nie masz jeszcze zapisanych serwerów. Dodaj serwer, podając jego nazwę (srv) i klucz API (panel mikr.us → Automatyzacja → API).</string>
+
+    <string name="servers_frog_toast">🐸 Rech! To serwer Frog — nie ma API, więc nic tu nie zdziałasz.</string>
+    <string name="servers_delete_title">Usunąć serwer?</string>
+    <string name="servers_delete_has_key">Serwer %1$s ma przypisany klucz API. Usunięcie profilu usunie ten klucz także z aplikacji (na Twoim koncie Mikrus pozostanie — możesz go dodać ponownie).</string>
+    <string name="servers_delete_shared"> Tego samego klucza używa jeszcze %1$s.</string>
+    <string name="servers_delete_plain">Profil %1$s zostanie usunięty z listy.</string>
+    <string name="servers_delete_confirm_q"> Usunąć?</string>
+
+    <!-- Karta serwera -->
+    <string name="server_ram_disk">RAM: %1$s · Dysk: %2$s</string>
+    <string name="server_vps_paid_until">VPS opłacony do: %1$s</string>
+    <string name="server_storage_paid_until">Storage opłacony do: %1$s</string>
+    <string name="server_active_until">Aktywny do: %1$s</string>
+
+    <!-- Ekran: recykling -->
+    <string name="recycling_title">Recykling</string>
+    <string name="recycling_info_title">Recykling — taniej (5 zł)</string>
+    <string name="recycling_info_body">Serwery z recyklingu w mikr.us to używane serwery VPS zwrócone przez poprzednich właścicieli. Można je kupić za stałą cenę 5 zł — niezależnie od wersji. Sprzedaż startuje codziennie o północy i zwykle kończy się w kilka minut, więc warto się spieszyć.</string>
+    <string name="recycling_open">Otwórz stronę recyklingu</string>
+    <string name="recycling_available_title">Dostępne teraz (recykling)</string>
+    <string name="recycling_loading">Sprawdzam…</string>
+    <string name="recycling_empty">Aktualnie brak serwerów.</string>
+    <string name="recycling_error">Błąd: %1$s</string>
+    <string name="recycling_days">%1$s dni</string>
+    <!-- Statusy z recykling.txt (status=wolny / opłacany / cokolwiek innego) -->
+    <string name="recycling_status_free">Wolny</string>
+    <string name="recycling_status_paid">Opłacany</string>
+    <string name="recycling_status_locked">Zablokowany</string>
+    <string name="recycling_status_unknown">Nieznany</string>
+
+    <!-- Ekran: dodawanie serwera -->
+    <string name="add_server_title">Dodaj serwer</string>
+
+    <string name="add_server_srv">Nazwa serwera (srv)</string>
+    <string name="add_server_key">Klucz API</string>
+    <string name="add_server_test">Test połączenia</string>
+    <string name="add_server_testing">  Testuję…</string>
+    <string name="add_server_save">Zapisz serwer</string>
+    <string name="add_server_saving">Zapisuję…</string>
+    <string name="add_server_account_title">Serwery na koncie</string>
+    <string name="add_server_account_error">Nie udało się pobrać listy serwerów konta. Spróbuj ponownie.</string>
+    <plurals name="add_server_account_hint">
+        <item quantity="one">Na koncie panelu jest %1$d serwer. Możesz dodać go od razu — dostanie własny klucz API (dopiszesz go na pulpicie serwera).</item>
+        <item quantity="few">Na koncie panelu są %1$d serwery. Możesz dodać je wszystkie naraz — każdy dostanie własny klucz API (dopiszesz go na pulpicie serwera).</item>
+        <item quantity="many">Na koncie panelu jest %1$d serwerów. Możesz dodać je wszystkie naraz — każdy dostanie własny klucz API (dopiszesz go na pulpicie serwera).</item>
+        <item quantity="other">Na koncie panelu jest %1$d serwera. Możesz dodać je wszystkie naraz — każdy dostanie własny klucz API (dopiszesz go na pulpicie serwera).</item>
+    </plurals>
+    <string name="add_server_add_all">Dodaj wszystkie serwery z konta</string>
+    <string name="add_server_adding">Dodaję…</string>
+    <string name="add_server_connected">Połączono</string>
+    <string name="add_server_plan">RAM: %1$s MB · Dysk: %2$s GB</string>
+    <string name="add_server_subscription_until">Abonament do: %1$s</string>
+
+    <!-- Ekran: ustawienia -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_status_title">Status serwerów VPS</string>
+    <string name="settings_status_info">Automatycznie wykrywamy host (np. srv43) po dodaniu serwera lub odświeżeniu listy. Status jest wspólny dla listy, widgetu i powiadomień.</string>
+    <string name="settings_status_toggle">Monitoruj status hostów</string>
+    <string name="settings_status_notifications_toggle">Powiadamiaj o problemach</string>
+    <string name="settings_status_fixed_interval">Sprawdzanie co 15 minut.</string>
+    <string name="settings_recycling_title">Recykling serwerów</string>
+    <string name="settings_recycling_toggle">Monitoruj nowe serwery</string>
+    <string name="settings_recycling_info">Sprawdzam listę „używanych” VPS-ów (po 5 zł) co godzinę.</string>
+    <string name="settings_reminder_toggle">Przypomnij o starcie sprzedaży</string>
+    <string name="settings_reminder_info">Przypomnienie pojawi się tylko wtedy, gdy w recyklingu faktycznie jest coś do sprzedaży.</string>
+    <plurals name="settings_reminder_max">
+        <item quantity="one">Maksymalnie %1$d przypomnienie.</item>
+        <item quantity="few">Maksymalnie %1$d przypomnienia.</item>
+        <item quantity="many">Maksymalnie %1$d przypomnień.</item>
+        <item quantity="other">Maksymalnie %1$d przypomnienia.</item>
+    </plurals>
+    <string name="settings_reminder_leads">Twoje przypomnienia (przed północą)</string>
+    <string name="settings_reminder_input">Minut przed północą</string>
+    <string name="settings_reminder_add">Dodaj</string>
+    <string name="settings_reminder_hint">0 = dokładnie o północy, np. 30 = pół godziny wcześniej.</string>
+    <string name="settings_howto_title">Jak korzystać</string>
+    <string name="settings_howto_info">Animowane podpowiedzi pokazują się raz na liście i dashboardzie. Obejrzyj je tutaj.</string>
+    <string name="settings_howto_servers_short">Lista serwerów</string>
+    <string name="settings_howto_dashboard_short">Dashboard</string>
+    <string name="settings_howto_disabled">Podpowiedzi są wyłączone.</string>
+    <string name="settings_howto_restore">Pokaż podpowiedzi ponownie</string>
+    <string name="settings_reminder_none">Brak — dodaj wyprzedzenie poniżej.</string>
+    <string name="settings_reminder_midnight">o północy</string>
+    <string name="settings_reminder_delta">−%1$d min</string>
+
+    <string name="settings_about_title">O aplikacji</string>
+    <string name="settings_about_unofficial">MIKR.US Manager to nieoficjalna aplikacja do monitorowania serwerów VPS mikr.us. Nie jest powiązana z mikr.us.</string>
+    <string name="settings_about_free">Aplikacja jest darmowa. Jeśli kupisz serwer z linku polecającego (na górze listy serwerów), zyskujemy oboje — Ty dostajesz +1 miesiąc abonamentu, a ja wsparcie na rozwój aplikacji.</string>
+    <string name="settings_about_developer">Deweloper: Krzysztof Kucharski</string>
+    <string name="settings_about_email">kkucharski.dev@gmail.com</string>
+    <string name="settings_about_version">Wersja %1$s (%2$d)</string>
+    <string name="settings_about_privacy">Polityka prywatności</string>
+    <string name="privacy_title">Polityka prywatności</string>
+
+    <!-- Ekran: dashboard -->
+    <string name="dash_select_server">Wybierz serwer na liście, aby zobaczyć dashboard.</string>
+    <string name="dash_hidden_snackbar">Ukryto: %1$s</string>
+    <string name="dash_undo">Cofnij</string>
+    <string name="dash_amf_active">Amfetamina jest aktywna%1$s.</string>
+    <string name="dash_amf_active_left"> — jeszcze %1$s</string>
+    <string name="dash_amf_next">Kolejna aktywacja za %1$s.</string>
+    <string name="dash_restart_title">Zrestartować serwer?</string>
+    <string name="dash_restart_text">Serwer zostanie zrestartowany. Usługi będą chwilowo niedostępne.</string>
+    <string name="dash_restart_confirm">Restartuj</string>
+    <string name="dash_updated">Aktualizacja: %1$s</string>
+    <string name="dash_cached">Z lokalnego cache: %1$s</string>
+    <string name="dash_yesterday_at">wczoraj %1$s</string>
+    <string name="dash_cache_warning">Dane mogą być nieaktualne. Problem z odświeżeniem. Ostatnia aktualizacja: %1$s</string>
+    <string name="dash_server">SERWER</string>
+    <string name="dash_ram_disk">RAM: %1$s · Dysk: %2$s</string>
+    <string name="dash_frog_no_api">🐸 Serwer Frog — brak dostępu do API</string>
+    <string name="dash_tap_details">Dotknij, aby zobaczyć szczegóły</string>
+    <string name="dash_resources">Zasoby</string>
+    <string name="dash_no_data">Brak danych — odśwież.</string>
+    <string name="dash_ram">Pamięć RAM</string>
+    <string name="dash_ram_bonus">standard %1$d MB + %2$d MB (amfetamina)</string>
+    <string name="dash_ram_none">Pamięć: brak danych</string>
+    <string name="dash_disk_mount">Dysk (%1$s)</string>
+    <string name="dash_disk_none">Dysk: brak danych</string>
+    <string name="dash_mounted_disks">Podmontowane dyski</string>
+    <string name="dash_processes">Procesy (top RAM)</string>
+    <string name="dash_load">Obciążenie CPU (load)</string>
+    <string name="dash_hidden_sections">Ukryte sekcje</string>
+    <string name="dash_restore_hint">Dotknij, aby przywrócić na pulpit.</string>
+    <string name="dash_ports">Porty</string>
+    <string name="dash_ports_hint">Standardowo do 5 portów TCP/UDP; z Mikrus PRO do 30.</string>
+    <string name="dash_domains">Domeny</string>
+    <string name="dash_cloud">Cloud</string>
+    <string name="dash_cloud_none">Brak usług cloud</string>
+    <string name="dash_restart_queued">Restart zlecony.</string>
+    <string name="dash_details_title">Szczegóły serwera</string>
+    <string name="dash_plan">Plan</string>
+    <string name="dash_disk">Dysk</string>
+    <string name="dash_status">Status</string>
+    <string name="dash_details_subscription">Abonament</string>
+    <string name="dash_details_activity">Aktywność</string>
+    <string name="dash_details_amfetamina">Amfetamina</string>
+    <string name="dash_subscription_until">Abonament do</string>
+    <string name="dash_storage_until">Dysk /storage do</string>
+    <string name="dash_last_login">Ostatnie logowanie</string>
+    <string name="dash_uptime">Czas pracy serwera</string>
+    <string name="dash_amf_last">Ostatnia aktywacja</string>
+    <string name="dash_amf_active_until">Aktywna do</string>
+
+    <string name="dash_amf_pending">Aktywacja w toku — panel potrzebuje do 3 minut.</string>
+    <string name="dash_amf_next_available">Następna aktywacja</string>
+    <string name="dash_db_title">Dane dostępowe do baz</string>
+    <string name="dash_db_none">Brak danych.</string>
+    <string name="dash_db_auto_close">Okno zamknie się automatycznie. Ponowne pokazanie wymaga ponownej autoryzacji.</string>
+    <string name="dash_db_login">Login</string>
+    <string name="dash_db_password">Hasło</string>
+    <string name="dash_db_name">Baza</string>
+    <string name="dash_logs">Ostatnie zadania</string>
+    <string name="dash_logs_none">Brak logów.</string>
+    <string name="dash_log_task">Zadanie</string>
+    <string name="dash_expand">dotknij, aby rozwinąć</string>
+
+    <!-- Sekcje dashboardu -->
+    <string name="section_plan">Serwer (plan)</string>
+    <string name="section_plan_desc">Nazwa, RAM/dysk, data opłacenia — zawsze na górze</string>
+    <string name="section_resources">Zasoby</string>
+    <string name="section_resources_desc">RAM, dyski, obciążenie CPU, procesy</string>
+    <string name="section_ports">Porty</string>
+    <string name="section_ports_desc">Przypisane porty TCP/UDP</string>
+    <string name="section_domains">Domeny</string>
+    <string name="section_domains_desc">Przypisane domeny (kliknij, aby otworzyć)</string>
+    <string name="section_cloud">Cloud</string>
+    <string name="section_cloud_desc">Usługi cloud konta</string>
+    <string name="section_logs">Ostatnie zadania</string>
+    <string name="section_logs_desc">Ostatnie wpisy z logów serwera</string>
+
+    <!-- Ekran: konfigurator widgetu -->
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_config_subtitle">Wybierz serwer i częstotliwość</string>
+    <string name="widget_config_server">Serwer</string>
+    <string name="widget_config_interval">Odświeżanie</string>
+    <string name="widget_config_title_label">Wyświetlana nazwa serwera</string>
+    <string name="widget_config_title_no_name">Ten serwer nie ma nazwy w panelu — widżet pokaże server_id.</string>
+    <string name="widget_config_metrics">Co pokazywać</string>
+    <string name="widget_config_metrics_hint">Mniej pierścieni = większe i czytelniejsze wskaźniki. „Storage” pojawi się tylko wtedy, gdy serwer ma dokupiony dysk.</string>
+    <string name="widget_no_gauges">Nic tu nie widać — zaznacz wskaźniki w ustawieniach widgetu (długie przytrzymanie → Edytuj).</string>
+    <string name="widget_config_add">Dodaj widget</string>
+    <string name="widget_config_save">Zapisz zmiany</string>
+    <string name="widget_config_empty">Brak serwerów do monitorowania. Dodaj serwer w aplikacji (ekran Serwery → przycisk „+” w prawym górnym rogu). Serwery Frog nie mają API, więc nie da się ich monitorować.</string>
+
+    <!-- Widżet -->
+    <string name="widget_ram">RAM</string>
+    <string name="widget_disk">Dysk</string>
+    <string name="widget_storage">Storage</string>
+    <string name="widget_load">Obciążenie</string>
+    <string name="widget_amfetamina">Amfetamina</string>
+    <string name="widget_refresh">Odśwież widget</string>
+    <string name="widget_loading">Pobieram dane…</string>
+    <string name="widget_notice_no_key">Brak klucza API — otwórz aplikację i dodaj klucz dla tego serwera</string>
+    <string name="widget_notice_no_profile">Ten widget wymaga ponownego wyboru profilu — dotknij, aby go skonfigurować</string>
+    <string name="widget_notice_no_server">Serwer usunięty z aplikacji — usuń ten widget</string>
+    <string name="widget_notice_api_error">Nie udało się pobrać danych (limit API lub brak sieci) — dotknij ↻</string>
+    <string name="amf_minutes_short">min</string>
+    <string name="amf_state_ready">Gotowa</string>
+    <string name="amf_state_pending">W toku</string>
+    <string name="amf_state_active">Aktywna</string>
+    <string name="amf_state_cooldown">Cooldown</string>
+
+    <!-- Komunikaty (zegar, tryb odświeżania, błędy) -->
+    <string name="clock_cooldown">Limit API (5/10 s). Ostatnia aktualizacja: %1$s. Odświeżenie możliwe za %2$d s.</string>
+    <string name="clock_next">Ostatnia aktualizacja: %1$s. Następne odświeżenie za %2$d s. Maksymalna częstotliwość: co %3$d s.</string>
+    <string name="mode_auto_on">Tryb automatyczny włączony – odświeżanie co %1$d s.</string>
+    <string name="mode_auto_off">Tryb manualny – odświeżaj, przeciągając ekran w dół.</string>
+    <string name="err_no_connection">Brak połączenia: %1$s</string>
+    <string name="err_unknown">Nieznany błąd</string>
+    <string name="err_connect_failed">Nie udało się połączyć</string>
+    <string name="err_restart_failed">Restart nie powiódł się</string>
+    <string name="err_amf_not_confirmed">Panel nie potwierdził aktywacji amfetaminy — sprawdź panel mikr.us.</string>
+    <string name="err_amf_failed">Nie udało się uruchomić amfetaminy</string>
+    <string name="err_db_failed">Nie udało się pobrać danych baz</string>
+    <string name="err_http">Błąd HTTP %1$d</string>
+    <string name="err_unexpected">Nieoczekiwany błąd</string>
+    <string name="err_network">Brak połączenia z internetem</string>
+    <string name="err_rate_limit">Limit zapytań API (5 / 10 s). Wznowię automatycznie.</string>
+    <string name="err_save_failed">Nie udało się zapisać profilu</string>
+    <string name="err_add_failed">Nie udało się dodać serwerów</string>
+    <string name="err_list_failed">Nie udało się pobrać listy</string>
+    <string name="err_key_invalid">Nie udało się zalogować tym kluczem. Sprawdź go w panelu mikr.us.</string>
+
+    <!-- Prośba o klucz API (brak klucza albo klucz odrzucony przez API) -->
+    <string name="key_dialog_title">Podaj klucz API</string>
+    <string name="key_dialog_missing">Dla serwera %1$s nie mamy zapisanego klucza API. Wklej klucz z panelu mikr.us (Automatyzacja → API), żeby zobaczyć dane tego serwera.</string>
+    <string name="key_dialog_rejected">API odrzuciło zapisany klucz dla %1$s — mógł zostać zmieniony lub unieważniony. Sprawdź też, czy ten serwer ma włączony dostęp do API w panelu mikr.us.</string>
+    <string name="key_dialog_field">Klucz API</string>
+    <string name="key_dialog_hint">Np. 5f3c1a… (40 znaków)</string>
+    <string name="key_dialog_panel">Skąd wziąć klucz? Panel mikr.us → Automatyzacja → API</string>
+    <string name="key_dialog_save">Zapisz i odśwież</string>
+    <string name="key_dialog_verifying">Sprawdzam klucz…</string>
+    <string name="key_dialog_later">Później</string>
+    <string name="servers_no_key">Podaj klucz</string>
+    <string name="servers_no_key_a11y">Brak klucza API – podaj klucz</string>
+    <string name="auth_biometric_title">Pokaż hasła baz danych</string>
+    <string name="auth_biometric_subtitle">Uwierzytelnij się kodem, wzorem lub hasłem</string>
+    <string name="auth_biometric_desc">Uwierzytelnij się odciskiem palca lub kodem/wzorem</string>
+    <string name="cloud_service_fallback">Usługa cloud</string>
+
+    <!-- Status hostów -->
+    <string name="status_ok">W normie</string>
+    <string name="status_alert">Obciążenie</string>
+    <string name="status_critical">Problemy</string>
+    <string name="status_maintenance">Serwis</string>
+    <string name="status_unknown">Brak danych</string>
+
+    <!-- Powiadomienia -->
+    <string name="notif_channel_recycling">Recykling serwerów</string>
+    <string name="notif_channel_recycling_desc">Nowe serwery dostępne w recyklingu mikr.us</string>
+    <string name="notif_channel_amfetamina">Amfetamina</string>
+    <string name="notif_channel_amfetamina_desc">Wygaśnięcie i dostępność amfetaminy na serwerach</string>
+    <string name="notif_channel_status">Status infrastruktury</string>
+    <string name="notif_channel_status_desc">Problemy i powroty do normy hostów VPS oraz usług mikr.us</string>
+    <string name="notif_server_fallback">serwer</string>
+    <string name="notif_status_title_ok">W normie: %1$s</string>
+    <string name="notif_status_title_maintenance">Okno serwisowe: %1$s</string>
+    <string name="notif_status_title_alert">Podwyższone obciążenie: %1$s</string>
+    <string name="notif_status_title_critical">Problemy z hostem: %1$s</string>
+    <string name="notif_status_title_unknown">Brak danych: %1$s</string>
+    <string name="notif_status_title_worsened">Pogorszenie: %1$s</string>
+    <string name="notif_status_title_improved">Poprawa: %1$s</string>
+    <string name="notif_status_title_after_maintenance">Po serwisie: %1$s</string>
+
+    <string name="notif_status_collapsed">%1$s – %2$s.</string>
+    <string name="notif_status_collapsed_count">%1$s na %2$s – %3$s.</string>
+    <plurals name="notif_status_server_count">
+        <item quantity="one">%1$d serwer</item>
+        <item quantity="few">%1$d serwery</item>
+        <item quantity="many">%1$d serwerów</item>
+        <item quantity="other">%1$d serwera</item>
+    </plurals>
+
+    <string name="notif_status_state_ok">host w normie</string>
+    <string name="notif_status_state_maintenance">okno serwisowe</string>
+    <string name="notif_status_state_alert">podwyższone obciążenie</string>
+    <string name="notif_status_state_critical">problemy odczuwalne dla użytkowników</string>
+    <string name="notif_status_state_unknown">brak danych o statusie hosta</string>
+    <string name="notif_status_state_transition">z „%1$s” na „%2$s”</string>
+    <string name="notif_status_state_after_maintenance">okno serwisowe zakończone, ale nadal podwyższone obciążenie</string>
+
+    <string name="notif_status_desc_ok">Host %1$s wrócił do normy.</string>
+    <string name="notif_status_desc_maintenance">Host %1$s jest w oknie serwisowym.</string>
+    <string name="notif_status_desc_alert">Host %1$s ma podwyższone obciążenie.</string>
+    <string name="notif_status_desc_critical">Host %1$s ma problemy odczuwalne dla użytkowników.</string>
+    <string name="notif_status_desc_unknown">Nie udało się odczytać statusu hosta %1$s.</string>
+    <string name="notif_status_desc_worsened">Host %1$s: stan pogorszył się z „%2$s” na „%3$s”.</string>
+    <string name="notif_status_desc_improved">Host %1$s: stan poprawił się z „%2$s” na „%3$s”.</string>
+    <string name="notif_status_desc_after_maintenance">Host %1$s: okno serwisowe zakończone, ale nadal występuje podwyższone obciążenie.</string>
+
+    <string name="notif_status_servers_one">Twój serwer: %1$s.</string>
+    <string name="notif_status_servers_many">Twoje serwery (%1$d): %2$s.</string>
+    <plurals name="notif_status_more">
+        <item quantity="one">, +%1$d więcej</item>
+        <item quantity="few">, +%1$d więcej</item>
+        <item quantity="many">, +%1$d więcej</item>
+        <item quantity="other">, +%1$d więcej</item>
+    </plurals>
+    <string name="notif_status_observed_at">Ostatni odczyt: %1$s.</string>
+
+    <string name="notif_status_advice_maintenance">Możliwe przerwy w działaniu – poczekaj do końca prac.</string>
+    <string name="notif_status_advice_alert">Usługa działa, ale może odpowiadać wolniej.</string>
+    <string name="notif_status_advice_critical">Serwer może być niedostępny lub zwracać błędy. Sprawdź status.mikr.us.</string>
+    <string name="notif_status_advice_unknown">To nie musi oznaczać awarii – sprawdź status.mikr.us.</string>
+    <string name="notif_recycling_title">Nowe serwery w recyklingu (%1$d)</string>
+    <string name="notif_recycling_ram">RAM: %1$s</string>
+    <string name="notif_recycling_disk">Dysk: %1$s</string>
+    <plurals name="recycling_days_count">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dnia</item>
+    </plurals>
+    <string name="notif_reminder_title">Recykling serwerów — start sprzedaży</string>
+    <string name="notif_reminder_lead_midnight">Sprzedaż startuje o północy.</string>
+    <string name="notif_reminder_lead_minutes">Sprzedaż startuje o północy — za %1$d min.</string>
+    <string name="notif_reminder_text">%1$s Używane VPS-y po 5 zł; warto się spieszyć.</string>
+    <string name="notif_reminder_big">%1$s Używane VPS-y po 5 zł zwykle znikają w kilka minut.</string>
+    <string name="notif_amf_expired_title">Amfetamina wygasła — %1$s</string>
+    <string name="notif_amf_expired_text">Serwer %1$s: parametry wróciły do normy.</string>
+    <string name="notif_amf_expired_big">Amfetamina na serwerze %1$s wygasła — parametry wróciły do normy.</string>
+    <string name="notif_amf_available_title">Amfetamina znów dostępna — %1$s</string>
+    <string name="notif_amf_available_text">Serwer %1$s: minął cooldown — możesz uruchomić turbo (+512 MB).</string>
+    <string name="notif_amf_available_big">Na serwerze %1$s minął cooldown amfetaminy — możesz znów uruchomić turbo (+512 MB / 30 min).</string>
+</resources>

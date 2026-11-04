@@ -1,0 +1,3 @@
+# Skopiuj do local.properties i wpisz ścieżkę do Android SDK.
+# Ten plik jest ignorowany przez Git.
+sdk.dir=C\:/path/to/Android/Sdk

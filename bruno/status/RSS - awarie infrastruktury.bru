@@ -1,0 +1,31 @@
+meta {
+  name: RSS — awarie infrastruktury
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{statusBase}}/rss
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
+}
+
+tests {
+  test("HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Content-Type to RSS", function() {
+    expect(res.headers["content-type"]).to.include("application/rss+xml");
+  });
+
+  test("Poprawny kanał RSS", function() {
+    expect(res.body).to.include("<rss version=\"2.0\">");
+    expect(res.body).to.include("<channel>");
+    expect(res.body).to.include("<title>Awarie infrastruktury MIKR.US</title>");
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: API — lista statusów
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{statusBase}}/api/list
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Odpowiedź JSON ma ok=true i listę items", function() {
+    const data = JSON.parse(res.body);
+    expect(data.ok).to.equal(true);
+    expect(data.items).to.be.an("array");
+  });
+}

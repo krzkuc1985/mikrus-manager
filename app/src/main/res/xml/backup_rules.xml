@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Auto Backup dla Androida 11 i starszych (`android:fullBackupContent`).
+
+    Wykluczamy zaszyfrowany magazyn kluczy API: jest zaszyfrowany kluczem głównym Keystore
+    *konkretnego urządzenia*, więc po przywróceniu na innym telefonie nie da się go odczytać
+    (a próba odczytu kończy się wyjątkiem — patrz `SecretStore.openOrRecreate`). Sam klucz API
+    to sekret: nie ma prawa krążyć w kopii zapasowej ani w chmurze.
+
+    Reszta danych (lista serwerów, ustawienia widgetów) może się kopiować — nie zawiera sekretów.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="mikrus_secrets.xml" />
+</full-backup-content>

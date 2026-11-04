@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Licencja OFL jest dołączona do APK świadomie, choć nie jest odwoływana z kodu. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/inter_ofl" />

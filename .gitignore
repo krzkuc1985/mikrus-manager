@@ -1,0 +1,69 @@
+# Sekrety i konfiguracja lokalna — NIGDY nie commituj
+secrets/
+secrets.local/
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+keystore/
+*.key
+seed.json
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.cxx/
+.externalNativeBuild/
+output/
+logs/
+tmp/
+temp/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+
+# Release artifacts, archiwum i zrzuty — poza repo
+dist/
+
+# Zrzuty ekranu i materiały graficzne do sklepu — poza repo
+screenshots/
+*.psd
+
+# IDE / system
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Lokalna konfiguracja OpenCode (per maszyna)
+opencode.jsonc
+
+# Python (tools/)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
