@@ -10,7 +10,7 @@ plugins {
  * Wersja aplikacji (SemVer). `versionCode` liczymy z `versionName`, żeby nie rozjechać się
  * przy wydaniu. Schemat i checklista: `docs/VERSIONING.md`.
  */
-val appVersionName = "1.0.5"
+val appVersionName = "1.0.8"
 
 fun semverVersionCode(name: String): Int {
     val core = name.substringBefore('-')

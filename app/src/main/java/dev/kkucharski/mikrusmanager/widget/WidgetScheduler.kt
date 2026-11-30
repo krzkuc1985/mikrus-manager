@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import dev.kkucharski.mikrusmanager.domain.model.amfetaminaPhaseEndMs
 
 /**
@@ -40,6 +41,10 @@ object WidgetScheduler {
         val triggerAt = System.currentTimeMillis() + (minSeconds.coerceAtLeast(900) * 1000L)
 
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
+        Log.i(
+            "MikrusWidget",
+            "schedule: ids=$ids minSeconds=$minSeconds exact=$canExact triggerAt=$triggerAt",
+        )
         if (canExact) {
             alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
         } else {

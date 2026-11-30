@@ -102,6 +102,12 @@
     <string name="settings_status_toggle">Monitor host status</string>
     <string name="settings_status_notifications_toggle">Notify about problems</string>
     <string name="settings_status_fixed_interval">Checked every 15 minutes.</string>
+    <string name="settings_battery_title">Widget reliability</string>
+    <string name="settings_battery_info">Some phones (e.g. Samsung) put apps to sleep in the background. The widget then stops refreshing automatically. Set MIKR.US Manager to “Unrestricted” and add it to “Apps that will never sleep”.</string>
+    <string name="settings_battery_ok">Battery optimisation is not blocking the widget.</string>
+    <string name="settings_battery_restricted">The app may be put to sleep in the background — automatic widget refresh may not work.</string>
+    <string name="settings_battery_power_save">Power saving is on — it may block widget refresh.</string>
+    <string name="settings_battery_open">Open battery settings</string>
     <string name="settings_recycling_title">Server recycling</string>
     <string name="settings_recycling_toggle">Monitor new servers</string>
     <string name="settings_recycling_info">I check the list of "used" VPSs (5 PLN) every hour.</string>

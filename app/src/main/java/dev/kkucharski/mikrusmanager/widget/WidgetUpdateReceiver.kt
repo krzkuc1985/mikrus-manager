@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 class WidgetUpdateReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val appContext = context.applicationContext
+        Log.i("MikrusWidget", "alarm: ${intent.action}")
 
         if (intent.action == WidgetScheduler.ACTION_TICK) {
             // Najpierw uzbrój kolejny tick — nawet jeśli render zostanie przerwany (proces w tle),

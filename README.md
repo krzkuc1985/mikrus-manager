@@ -3,7 +3,7 @@
 Nieoficjalna aplikacja Android do monitorowania serwerów VPS **mikr.us**.
 Projekt rozwija **Krzysztof Kucharski**; aplikacja nie jest powiązana z mikr.us.
 
-> **Wersja:** 1.0.5 (2026-11-04), `versionCode` 10005<br>
+> **Wersja:** 1.0.8 (2026-11-30), `versionCode` 10008<br>
 > **Android:** minSdk 26, compileSdk/targetSdk 37<br>
 > **Technologie:** Kotlin + Jetpack Compose + Material 3 + Glance + WorkManager
 
@@ -57,7 +57,7 @@ Wyniki:
 - debug APK: `app/build/outputs/apk/debug/app-debug.apk`
 - release APK/AAB: `app/build/outputs/apk/release/`, `app/build/outputs/bundle/release/`
 
-Stan na 1.0.5: **527 testów jednostkowych/integracyjnych** i **7 testów Compose UI**;
+Stan na 1.0.8: **527 testów jednostkowych/integracyjnych** i **7 testów Compose UI**;
 `lintDebug`/`lintRelease`: 0 errors, 45 warnings.
 
 ## Podpisywanie release

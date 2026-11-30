@@ -27,10 +27,13 @@ object WidgetUpdater {
         val app = context.applicationContext as? MikrusApp ?: return
         val store = WidgetStore(context)
         val ids = store.allIds()
-        if (ids.isEmpty()) return
+        if (ids.isEmpty()) {
+            Log.i(TAG, "update(force=$force): brak widgetów")
+            return
+        }
 
         val profiles = app.container.profileRepository.profiles.first()
-        Log.d(TAG, "update(force=$force): widgety=$ids")
+        Log.i(TAG, "update(force=$force): widgety=$ids")
 
         for (id in ids) {
             // Jeden zepsuty widget nie może blokować pozostałych.
@@ -187,7 +190,10 @@ object WidgetUpdater {
         val current = store.getSnapshot(id)
         val due = force || current == null ||
             (System.currentTimeMillis() - current.updatedAt) >= (config.intervalSeconds * 1000L - 5_000L)
-        if (!due) return
+        if (!due) {
+            Log.i(TAG, "widget $id: still fresh, skipping auto refresh")
+            return
+        }
 
         val resolution = resolveWidgetProfile(config, profiles)
         val profile = when (resolution) {

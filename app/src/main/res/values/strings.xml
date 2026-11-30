@@ -109,6 +109,12 @@
     <string name="settings_status_toggle">Monitoruj status hostów</string>
     <string name="settings_status_notifications_toggle">Powiadamiaj o problemach</string>
     <string name="settings_status_fixed_interval">Sprawdzanie co 15 minut.</string>
+    <string name="settings_battery_title">Niezawodność widgetu</string>
+    <string name="settings_battery_info">Niektóre telefony (np. Samsung) usypiają aplikacje w tle. Wtedy widget nie odświeża się automatycznie. Ustaw MIKR.US Manager na „Bez ograniczeń” i dodaj go do „Aplikacji, które nigdy nie zasypiają”.</string>
+    <string name="settings_battery_ok">Oszczędzanie energii nie blokuje widgetu.</string>
+    <string name="settings_battery_restricted">Aplikacja może być usypiana w tle — automatyczne odświeżanie widgetu może nie działać.</string>
+    <string name="settings_battery_power_save">Oszczędzanie energii jest włączone — może blokować odświeżanie widgetu.</string>
+    <string name="settings_battery_open">Otwórz ustawienia baterii</string>
     <string name="settings_recycling_title">Recykling serwerów</string>
     <string name="settings_recycling_toggle">Monitoruj nowe serwery</string>
     <string name="settings_recycling_info">Sprawdzam listę „używanych” VPS-ów (po 5 zł) co godzinę.</string>

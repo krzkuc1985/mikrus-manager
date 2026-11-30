@@ -1,6 +1,10 @@
 package dev.kkucharski.mikrusmanager.ui.settings
 
+import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
+import android.os.PowerManager
+import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,6 +27,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +43,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -59,7 +67,9 @@ import dev.kkucharski.mikrusmanager.ui.components.serversGestureSteps
 import dev.kkucharski.mikrusmanager.ui.openUrl
 import dev.kkucharski.mikrusmanager.ui.rememberAppContainer
 import dev.kkucharski.mikrusmanager.ui.theme.MikrusBorder
+import dev.kkucharski.mikrusmanager.ui.theme.MikrusGreen
 import dev.kkucharski.mikrusmanager.ui.theme.MikrusOrange
+import dev.kkucharski.mikrusmanager.ui.theme.MikrusWarning
 
 @Composable
 fun SettingsScreen(onMenu: () -> Unit, onPrivacy: () -> Unit = {}) {
@@ -87,6 +97,7 @@ fun SettingsScreen(onMenu: () -> Unit, onPrivacy: () -> Unit = {}) {
             StatusSettingsCard(settings, viewModel)
             RecyclingSettingsCard(settings, viewModel)
             HowToUseCard(container.hintStore)
+            WidgetBatteryCard()
             AboutCard(onPrivacy = onPrivacy)
         }
     }
@@ -122,6 +133,66 @@ private fun StatusSettingsCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+@Composable
+private fun WidgetBatteryCard() {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var ignoringBattery by remember { mutableStateOf(true) }
+    var powerSave by remember { mutableStateOf(false) }
+
+    fun refresh() {
+        val powerManager = context.getSystemService(PowerManager::class.java)
+        ignoringBattery = powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
+        powerSave = powerManager?.isPowerSaveMode == true
+    }
+
+    LaunchedEffect(Unit) { refresh() }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) refresh()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val healthy = ignoringBattery && !powerSave
+    val statusText = when {
+        powerSave -> stringResource(R.string.settings_battery_power_save)
+        !ignoringBattery -> stringResource(R.string.settings_battery_restricted)
+        else -> stringResource(R.string.settings_battery_ok)
+    }
+
+    SectionCard(title = stringResource(R.string.settings_battery_title)) {
+        Text(
+            text = stringResource(R.string.settings_battery_info),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Justify,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = statusText,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (healthy) MikrusGreen else MikrusWarning,
+        )
+        TextButton(
+            onClick = {
+                val intents = listOf(
+                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:${context.packageName}"),
+                    ),
+                )
+                intents.firstOrNull { it.resolveActivity(context.packageManager) != null }
+                    ?.let { context.startActivity(it) }
+            },
+        ) {
+            Text(stringResource(R.string.settings_battery_open), color = MikrusOrange)
         }
     }
 }

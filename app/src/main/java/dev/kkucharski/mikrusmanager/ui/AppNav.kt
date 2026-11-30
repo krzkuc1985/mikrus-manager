@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -111,12 +112,38 @@ fun AppScaffold(
         }
     }
 
+    // Graf nawigacji jest gotowy dopiero po pierwszym ustawieniu NavHost. Osobny stan
+    // pozwala efektowi deep-linku poczekać, ale nie uruchamiać go ponownie przy każdej
+    // zmianie ekranu (np. po wejściu w Ustawienia).
+    var navGraphReady by remember { mutableStateOf(false) }
+    LaunchedEffect(backStackEntry) {
+        if (!navGraphReady && backStackEntry?.destination != null) {
+            navGraphReady = true
+        }
+    }
+
+    // Każde kliknięcie widgetu ma osobny `startSrvEvent`. Zapisujemy obsłużone zdarzenie,
+    // żeby obrót ekranu / rekompozycja nie przenosiły użytkownika z powrotem na dashboard.
+    var handledDeepLinkEvent by rememberSaveable { mutableStateOf(-1) }
+
     // Klik w widget: ustaw dany serwer jako aktywny (gdy profile się wczytają).
-    LaunchedEffect(startSrvEvent, startSrv, startProfileId, profiles, navStartRoute) {
+    LaunchedEffect(
+        startSrvEvent,
+        startSrv,
+        startProfileId,
+        profiles,
+        navStartRoute,
+        navGraphReady,
+    ) {
         val list = profiles ?: return@LaunchedEffect
         if (startSrv == null && startProfileId == null) return@LaunchedEffect
+        if (startSrvEvent == handledDeepLinkEvent) return@LaunchedEffect
         val profile = resolveDeepLinkProfile(list, startSrv, startProfileId) ?: return@LaunchedEffect
         container.profileRepository.setActive(profile.id)
+        // Przy zimnym starcie z widgetu NavHost może jeszcze nie mieć ustawionego grafu.
+        // Bez tej osłony `navigate()` rzuca IllegalArgumentException i system pokazuje
+        // „Aplikacja została zamknięta z powodu błędu”.
+        if (!navGraphReady || navController.currentDestination == null) return@LaunchedEffect
         // Kolejne kliknięcie w widget (aplikacja już działa): przejdź na dashboard wskazanego
         // serwera. Bez tego zostawał dashboard poprzedniego VPS.
         if (navStartRoute != null &&
@@ -127,6 +154,7 @@ fun AppScaffold(
                 launchSingleTop = true
             }
         }
+        handledDeepLinkEvent = startSrvEvent
     }
 
     fun navigateTo(route: String) {

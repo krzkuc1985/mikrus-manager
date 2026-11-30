@@ -136,6 +136,17 @@ class ServersViewModel(
     private var refreshGeneration = 0L
     private var currentRefresh: RefreshContext? = null
 
+    // Te pola muszą być zainicjalizowane **przed** `init`: korutyny startują z
+    // `Dispatchers.Main.immediate` i potrafią wywołać `updateKeyInfo()` / retry jeszcze
+    // w trakcie konstruktora. Wcześniej `keyInfoMutex` był inicjalizowany niżej i przy
+    // zimnym starcie z widgetu dochodziło do NPE na `Mutex.lock`.
+    private val knownKeyFingerprints = mutableMapOf<Long, String?>()
+    private var keyInfoRetryJob: Job? = null
+    private var keyInfoRetryDelayMs = KEY_INFO_RETRY_MIN_MS
+    private var cacheFillRetryJob: Job? = null
+    private var cacheFillRetryDelayMs = CACHE_FILL_RETRY_MIN_MS
+    private val keyInfoMutex = Mutex()
+
     init {
         // Najpierw **wspólna baza** (to, co ostatnio pobrał widget/dashboard/lista) — bez sieci.
         viewModelScope.launch { fillCacheFromStore() }
@@ -415,23 +426,6 @@ class ServersViewModel(
     fun refreshKeyInfo() {
         viewModelScope.launch { updateKeyInfo() }
     }
-
-    /** Odcisk klucza per profil — pozwala wykryć zmianę klucza bez trzymania sekretu. */
-    private val knownKeyFingerprints = mutableMapOf<Long, String?>()
-
-    /** Oczekujące ponowienie odczytu sekretów (jedno na raz) i aktualny backoff. */
-    private var keyInfoRetryJob: Job? = null
-    private var keyInfoRetryDelayMs = KEY_INFO_RETRY_MIN_MS
-
-    /** Oczekujące ponowienie cache fill po błędzie odczytu listy profili (jedno na raz). */
-    private var cacheFillRetryJob: Job? = null
-    private var cacheFillRetryDelayMs = CACHE_FILL_RETRY_MIN_MS
-
-    /**
-     * Serializuje przebiegi [updateKeyInfo]: kolektor `combine` i `refreshKeyInfo()` nie mogą
-     * się przeplatać, bo starszy przebieg nadpisałby `knownKeyFingerprints` nowszego.
-     */
-    private val keyInfoMutex = Mutex()
 
     /** Wynik odczytu klucza: udany (klucz albo jego brak) lub błąd odczytu. */
     private sealed interface KeyRead {

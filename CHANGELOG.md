@@ -3,6 +3,29 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 Schemat i checklista wydania: `docs/VERSIONING.md`.
 
+## [1.0.8] — 2026-11-30
+
+### Stabilność widgetu i nawigacji
+
+- Naprawiony crash przy przejściu z widgetu do dashboardu na zimnym starcie:
+  nawigacja czeka teraz na ustawienie grafu `NavController`, zamiast wywoływać
+  `navigate()` zbyt wcześnie (`Navigation graph has not been set`).
+- Naprawiony NPE w `ServersViewModel`: stan `Mutex`/retry jest inicjalizowany przed
+  uruchomieniem korutyn w `init`, więc dashboard nie zamyka się natychmiast po otwarciu.
+- Odświeżanie widgetu używa **expedited WorkManager** na Androidzie 12+, żeby nie
+  czekało w kolejce, gdy system lub Samsung uzna aplikację za ograniczoną w tle.
+- Naprawiony crash `Expedited jobs cannot be delayed`: expedited work nie jest już
+  łączony z `setInitialDelay` (dotyczyło m.in. wyjścia z aplikacji).
+- Dodane logi `MikrusWidget` dla alarmów, harmonogramu, startu workera i pominiętych
+  odświeżeń — łatwiejsza diagnostyka na urządzeniu.
+- W Ustawieniach nowa karta **„Niezawodność widgetu”**: pokazuje stan optymalizacji
+  baterii i prowadzi do systemowych ustawień baterii.
+
+### Weryfikacja
+
+- **527 testów jednostkowych/integracyjnych** i **7 testów Compose UI**; `assembleDebug`
+  i `testDebugUnitTest` bez błędów.
+
 ## [1.0.5] — 2026-11-04
 
 ### Lista serwerów na koncie

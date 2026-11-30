@@ -1,9 +1,13 @@
 package dev.kkucharski.mikrusmanager.widget
 
 import android.content.Context
+import android.os.Build
+import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
@@ -16,17 +20,22 @@ class WidgetRefreshWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun doWork(): Result {
-        if (inputData.getBoolean(KEY_RENDER_ONLY, false)) {
+        val renderOnly = inputData.getBoolean(KEY_RENDER_ONLY, false)
+        val force = inputData.getBoolean(KEY_FORCE, true)
+        Log.i(TAG, "doWork: start renderOnly=$renderOnly force=$force")
+        if (renderOnly) {
             WidgetUpdater.render(applicationContext)
         } else {
-            WidgetUpdater.update(applicationContext, force = inputData.getBoolean(KEY_FORCE, true))
+            WidgetUpdater.update(applicationContext, force = force)
         }
+        Log.i(TAG, "doWork: done renderOnly=$renderOnly")
         return Result.success()
     }
 
     companion object {
         const val KEY_FORCE = "force"
         const val KEY_RENDER_ONLY = "renderOnly"
+        private const val TAG = "MikrusWidget"
     }
 }
 
@@ -47,7 +56,13 @@ object WidgetRefreshWork {
     fun runOnce(context: Context, delaySeconds: Long = 0, force: Boolean = true) {
         val builder = OneTimeWorkRequestBuilder<WidgetRefreshWorker>()
             .setInputData(workDataOf(WidgetRefreshWorker.KEY_FORCE to force))
-        if (delaySeconds > 0) builder.setInitialDelay(delaySeconds, TimeUnit.SECONDS)
+        if (delaySeconds > 0) {
+            // Android zabrania łączenia expedited work z initial delay:
+            // „Expedited jobs cannot be delayed”. Opóźnione zadanie zostaje zwykłym workiem.
+            builder.setInitialDelay(delaySeconds, TimeUnit.SECONDS)
+        } else {
+            builder.expediteIfSupported()
+        }
         WorkManager.getInstance(context).enqueueUniqueWork(FETCH_ONCE, ExistingWorkPolicy.REPLACE, builder.build())
     }
 
@@ -76,5 +91,18 @@ object WidgetRefreshWork {
             .setInitialDelay(delaySeconds, TimeUnit.SECONDS)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(RENDER_ONCE, ExistingWorkPolicy.REPLACE, request)
+    }
+
+    /**
+     * Na Androidzie 12+ wymuszamy „expedited work”, żeby odświeżenie widgetu nie czekało
+     * w kolejce WorkManagera, gdy system/Samsung uzna aplikację za ograniczoną w tle.
+     * Na starszych Androidach expedited work wymagałby foreground service, więc zostaje
+     * zwykłe zadanie — tam restrykcje tła są łagodniejsze.
+     */
+    private fun OneTimeWorkRequest.Builder.expediteIfSupported(): OneTimeWorkRequest.Builder {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+        }
+        return this
     }
 }
